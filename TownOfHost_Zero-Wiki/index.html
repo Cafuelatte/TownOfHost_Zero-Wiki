@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TownOfHost-Zero 役職Wiki</title>
+  <meta name="description" content="TownOfHost-Zero の役職一覧と説明をまとめたWikiです。">
+  <meta name="theme-color" content="#1f2430">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TownOfHost-Zero 役職Wiki">
+  <meta property="og:description" content="TownOfHost-Zero の役職一覧と説明をまとめたWikiです。">
+  <meta property="og:image" content="https://cafuelatte.github.io/TownOfHost_Zero-Wiki/Files/PreviewImage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cafuelatte.github.io/TownOfHost_Zero-Wiki/Files/PreviewImage.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-top: 110px; font-family: "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.7; color: #1f2430; background: #f5f6fa; }
+    .wrap { display: flex; height: calc(100vh - 110px); position: relative; }
+    aside { width: 232px; background: #fff; border-right: 1px solid #e8ebf2; padding: 18px 14px 20px; flex-shrink: 0; height: 100%; overflow-y: auto; }
+    .listtitle { text-align: center; font-size: 22px; font-weight: 700; margin: 4px 0 16px; color: #1f2430; }
+    .count { font-size: 12px; color: #8a92a6; margin: 10px 0 8px; padding: 0 8px; }
+    .search { position: relative; margin-bottom: 16px; }
+    .search::before { content: "🔍"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: 0.5; pointer-events: none; }
+    aside input { width: 100%; padding: 9px 12px 9px 32px; border: 1px solid #e3e7f0; border-radius: 10px; background: #f7f8fb; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+    aside input::placeholder { color: #a3aabb; }
+    aside input:focus { border-color: #8db8ea; box-shadow: 0 0 0 3px rgba(74,144,217,.14); background: #fff; }
+    body.typing aside a { pointer-events: none; }
+    .tagbtn:hover { border-color: #c5ccdb; color: #1f2430; }
+    .tagbtn.on { background: #1f2430; border-color: #1f2430; color: #fff; }
+    aside h3 { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #8a92a6; margin: 0; padding: 14px 8px 6px; border-top: 1px solid #eef0f5; }
+    aside h3:first-of-type { border-top: none; padding-top: 4px; }
+    aside a { display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin: 0; text-decoration: none; border-radius: 6px; font-size: 14px; line-height: 1.5; transition: background .15s, color .15s; }
+    aside a::before { content: "★"; width: auto; height: auto; border-radius: 0; background: none; font-size: 10px; line-height: 1; opacity: .6; flex-shrink: 0; }
+    aside a:hover { background: #f5f7fb; }
+    aside a + a { margin-top: 1px; }
+    aside a.active { background: #f0f4fb; font-weight: 600; box-shadow: inset 3px 0 0 #4a90d9; }
+    aside a.active::before { opacity: 1; }
+    aside a .rname { flex: 1; min-width: 0; }
+    aside .newtag { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #4a90d9; padding: 1px 7px; border-radius: 999px; flex-shrink: 0; line-height: 16px; }
+    body.dark aside .newtag { color: #0f1a14; background: #9cc4f0; }
+    .panel { flex: 1; min-width: 0; background: #fff; height: 100%; overflow-y: auto; }
+    .close { display: none; }
+    body.no-back .close { display: none !important; }
+    main { padding: 28px 32px; max-width: 760px; }
+    .hero { --c: #c5ccdb; border-radius: 20px; padding: 28px 28px 26px; margin-bottom: 22px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, #fff) 0%, #fff 75%); border: 1px solid #e6e8ef; border-left: 6px solid var(--c); box-shadow: 0 6px 18px rgba(20,30,60,.06); }
+    main h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .01em; line-height: 1.3; }
+    main h2 { font-size: 15px; margin: 26px 0 10px; color: #3d4559; font-weight: 700; padding-left: 10px; border-left: 3px solid #4a90d9; line-height: 1.4; }
+    main p { margin: 0 0 8px; }
+    main ul { margin: 0; padding-left: 22px; }
+    main li { margin: 4px 0; }
+    .meta { color: #7a8294; font-size: 14px; margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #f0f3f9; color: #3a4256; }
+    .block { background: #fafbfd; border: 1px solid #eef1f6; border-radius: 12px; padding: 14px 16px; }
+    .tagfilter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+    .tagbtn { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid #d7dce6; background: #f9fafc; color: #3a4256; cursor: pointer; transition: all .15s; }
+    .tagbtn.on { background: #4a90d9; border-color: #4a90d9; color: #fff; }
+    .en { color: #8a92a6; font-size: 14px; margin: 2px 0 0; }
+    .catch { font-style: italic; color: #5a6276; margin: 10px 0 0; padding-left: 12px; border-left: 2px solid var(--c); }
+    .tagpill { display: inline-block; font-size: 12px; padding: 3px 12px; margin: 0 6px 6px 0; border: 1px solid; border-radius: 999px; background: transparent; }
+    .intro { font-size: 16px; line-height: 1.9; margin: 18px 0 24px; color: #2a3142; }
+    .description { white-space: pre-line; }
+    .logo { display: block; height: 50px; width: auto; max-width: 62vw; object-fit: contain; }
+    body.has-logo .sitetitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    body.dark .logo, body.dark .homelogo img { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255,255,255,.85)) drop-shadow(0 0 6px rgba(255,255,255,.45)); }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 64px; background: #fff; border-bottom: 1px solid #e3e6ee; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 0; }
+    .logo-area { display: flex; align-items: center; height: 64px; flex: 1; min-width: 0; padding-left: 12px; }
+    .theme { display: flex; flex-shrink: 0; margin-left: auto; border: 1px solid #e3e7f0; border-radius: 999px; padding: 3px; gap: 2px; }
+    .themebtn { border: none; background: transparent; color: #5a6276; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+    .themebtn.on { background: #1f2430; color: #fff; }
+    .nav { display: flex; gap: 10px; margin-top: 32px; padding-top: 18px; border-top: 1px solid #eef0f5; }
+    .navbtn { flex: 1; padding: 10px 14px; border: 1px solid #e3e7f0; border-radius: 10px; background: #fff; color: #1f2430; font-size: 14px; cursor: pointer; transition: background .15s, border-color .15s; }
+    .navbtn { border-radius: 12px; }
+    .navbtn:hover:not(:disabled) { background: #f5f7fb; border-color: #c5ccdb; box-shadow: 0 3px 8px rgba(20,30,60,.08); }
+    .navbtn:disabled { opacity: .4; cursor: default; }
+    .empty { color: #7a8294; padding: 24px 8px; text-align: left; font-size: 15px; word-break: keep-all; line-height: 1.8; margin: 0; }
+    @media (max-width: 900px) {
+      html:not(.pc-mode) .wrap { display: block; height: auto; min-height: 0; }
+      html:not(.pc-mode) aside { width: auto; border-right: none; height: auto; overflow: visible; }
+      html:not(.pc-mode) .panel {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: auto;
+        overflow-y: auto; z-index: 2;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+      }
+      html:not(.pc-mode) .panel { top: 110px; }
+      html:not(.pc-mode) body.detail-open .panel, html:not(.pc-mode) body.home-open .panel { transform: translateX(0); }
+      html:not(.pc-mode) body.home-open .close { display: none; }
+      html:not(.pc-mode) .close {
+        display: block; position: sticky; top: 0; z-index: 3;
+        width: 100%; padding: 14px 16px; border: none; border-bottom: 1px solid #e3e6ee;
+        background: #fff; font-size: 15px; text-align: left; color: #1f2430; cursor: pointer;
+      }
+      html:not(.pc-mode) main { padding: 20px 18px; }
+    }
+    body.dark { background: #13161c; color: #e4e7ee; }
+    body.dark .topbar, body.dark aside, body.dark .panel { background: #1a1e26; border-color: #2a2f3b; }
+    body.dark .topbar { border-top-color: #2a2f3b; }
+    body.dark .theme { border-color: #2f3543; }
+    body.dark .themebtn { color: #aab1c0; }
+    body.dark .themebtn.on { background: #e4e7ee; color: #13161c; }
+    body.dark aside input { background: #222730; border-color: #2f3543; color: #e4e7ee; }
+    body.dark aside input::placeholder { color: #6f7889; }
+    body.dark aside input:focus { background: #1a1e26; border-color: #4a6d96; box-shadow: 0 0 0 3px rgba(74,144,217,.2); }
+    body.dark .listtitle { color: #e4e7ee; }
+    body.dark .count { color: #7d8799; }
+    body.dark .nav { border-top-color: #2a2f3b; }
+    body.dark .navbtn { background: #1a1e26; border-color: #2f3543; color: #e4e7ee; }
+    body.dark .navbtn:hover:not(:disabled) { background: #222730; border-color: #4a5366; }
+    body.dark aside h3 { color: #7d8799; border-top-color: #2a2f3b; }
+    body.dark aside a:hover { background: #222730; }
+    body.dark aside a.active { background: #26304a; }
+    body.dark .tagbtn { background: #1a1e26; border-color: #2f3543; color: #aab1c0; }
+    body.dark .tagbtn:hover { border-color: #4a5366; color: #e4e7ee; }
+    body.dark .tagbtn.on { background: #e4e7ee; border-color: #e4e7ee; color: #13161c; }
+    body.dark main h2 { color: #c3c9d6; border-left-color: #4a6d96; }
+    body.dark .meta, body.dark .empty, body.dark .catch { color: #8a92a6; }
+    body.dark .hero { background: linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, #1a1e26) 0%, #1a1e26 75%); border-color: #2a2f3b; border-left-color: var(--c); box-shadow: none; }
+    body.dark .close { background: #1a1e26; border-color: #2a2f3b; color: #e4e7ee; }
+    .sitetitle { display: flex; flex-direction: column; justify-content: center; min-width: 0; line-height: 1.25; margin-left: 4px; }
+    .sitetitle b { font-size: 19px; letter-spacing: .01em; white-space: nowrap; }
+    .sitetitle span { font-size: 12px; color: #8a92a6; letter-spacing: .08em; }
+    .tabbar { position: fixed; top: 64px; left: 0; right: 0; z-index: 19; height: 46px; display: flex; align-items: flex-end; gap: 4px; padding: 0 12px; background: #fff; border-bottom: 1px solid #e3e6ee; overflow-x: auto; scrollbar-width: none; }
+    .tabbar::-webkit-scrollbar { display: none; }
+    .tabbtn { border: none; background: transparent; padding: 11px 16px 9px; font-size: 14px; font-weight: 600; font-family: inherit; color: #7a8294; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
+    .tabbtn:hover { color: #1f2430; }
+    .tabbtn.on { color: #1f2430; border-bottom-color: #4a90d9; }
+    .tabcount { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 6px; font-size: 11px; line-height: 18px; border-radius: 999px; background: #4a90d9; color: #fff; text-align: center; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .stat { --c: #4a90d9; text-align: left; font-family: inherit; color: inherit; cursor: pointer; border: 1px solid #e6e8ef; border-top: 4px solid var(--c); border-radius: 14px; padding: 10px 14px 12px; background: #fafbfd; transition: box-shadow .15s, transform .15s; }
+    .stat:hover { box-shadow: 0 4px 12px rgba(20,30,60,.1); transform: translateY(-1px); }
+    .stat b { display: block; font-size: 28px; line-height: 1.2; color: var(--c); }
+    .stat span { font-size: 12px; color: #7a8294; }
+    .newcards { display: grid; gap: 10px; }
+    .newcard { --c: #4a90d9; text-align: left; font-family: inherit; color: inherit; cursor: pointer; border: 1px solid #e6e8ef; border-left: 5px solid var(--c); border-radius: 12px; padding: 10px 14px; background: #fff; transition: box-shadow .15s, transform .15s; }
+    .newcard:hover { box-shadow: 0 4px 12px rgba(20,30,60,.1); transform: translateY(-1px); }
+    .newcard b { font-size: 15px; color: var(--c); }
+    .newcard small { margin-left: 8px; font-size: 12px; color: #8a92a6; }
+    .newcard p { margin: 3px 0 0; font-size: 13px; color: #5a6276; }
+    .newslist { display: grid; gap: 10px; }
+    .newsitem { border: 1px solid #e6e8ef; border-left: 5px solid #4a90d9; border-radius: 12px; padding: 10px 14px; background: #fff; }
+    .newsitem .newshead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .newsitem time { font-size: 12px; color: #8a92a6; }
+    .newsitem .newstag { font-size: 11px; font-weight: 600; color: #fff; border-radius: 999px; padding: 1px 9px; line-height: 1.7; }
+    .newsitem b { display: block; font-size: 15px; margin-top: 2px; }
+    .newsitem p { margin: 4px 0 0; font-size: 13px; color: #5a6276; white-space: pre-wrap; }
+    .newsmore { margin-top: 10px; font-family: inherit; font-size: 13px; cursor: pointer; border: 1px solid #e3e7f0; border-radius: 999px; background: #fff; color: #3d4559; padding: 6px 16px; }
+    .newsmore:hover { border-color: #c5ccdb; }
+    .newsempty { font-size: 13px; color: #8a92a6; margin: 0; }
+    .rolevideo { display: grid; gap: 12px; margin: 0 0 22px; }
+    .rolevideo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .rolevideo video, .rolevideo iframe { display: block; width: 100%; border: 0; border-radius: 14px; background: #000; }
+    .rolevideo video { max-height: 70vh; }
+    .rolevideo iframe { aspect-ratio: 16 / 9; }
+    .mediaerr { padding: 12px 14px; border-radius: 12px; background: #fff4f4; border: 1px solid #f0c9c9; color: #a33a3a; font-size: 13px; line-height: 1.7; word-break: break-all; }
+    body.dark .mediaerr { background: #2a1d20; border-color: #5a3038; color: #f0a0a8; }
+    .linkcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .linkcard { display: block; text-decoration: none; color: inherit; border: 1px solid #e6e8ef; border-radius: 12px; padding: 10px 14px; background: #fff; transition: box-shadow .15s, transform .15s; }
+    .linkcard:hover { box-shadow: 0 4px 12px rgba(20,30,60,.1); transform: translateY(-1px); }
+    .linkmain { display: block; text-decoration: none; color: inherit; }
+    .linkmain b { font-size: 15px; }
+    .linkmain b::after { content: " ↗"; color: #8a92a6; font-weight: 400; }
+    .linkmain small { display: block; margin-top: 2px; font-size: 12px; color: #3b7dc4; text-decoration: underline; word-break: break-all; }
+    .linkcard .sharebar { margin: 10px 0 0; }
+    .linkcard .sharebtn { font-size: 12px; padding: 5px 11px; }
+    body.dark .linkcard { background: #1f242d; border-color: #2a2f3b; }
+    body.dark .linkmain small { color: #9cc4f0; }
+    .sharebar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+    .sharebar.center { justify-content: center; }
+    .sharebtn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid #d7dce6; background: #fff; color: #3a4256; cursor: pointer; transition: background .15s, border-color .15s; }
+    .sharebtn:hover { background: #f5f7fb; border-color: #b9c1d2; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); z-index: 50; max-width: 86vw; padding: 10px 18px; border-radius: 999px; background: #1f2430; color: #fff; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    body.dark .sharebtn { background: #1f242d; border-color: #2f3543; color: #c3c9d6; }
+    body.dark .sharebtn:hover { background: #262c37; border-color: #4a5366; }
+    body.dark .toast { background: #e4e7ee; color: #13161c; }
+    main.is-home { margin: 0 auto; }
+    .homelogo { display: flex; justify-content: center; padding: 10px 0 26px; }
+    .homelogo img { display: block; width: min(440px, 88%); height: auto; }
+    .howto { margin: 0; padding-left: 20px; color: #5a6276; font-size: 14px; }
+    @media (max-width: 520px) { .sitetitle b { font-size: 16px; } .tabbtn { padding: 11px 12px 9px; } }
+    body.dark .sitetitle span { color: #7d8799; }
+    body.dark .tabbar { background: #1a1e26; border-color: #2a2f3b; }
+    body.dark .tabbtn { color: #8a92a6; }
+    body.dark .tabbtn:hover, body.dark .tabbtn.on { color: #e4e7ee; }
+    body.dark .tabbtn.on { border-bottom-color: #9cc4f0; }
+    body.dark .tabcount { background: #9cc4f0; color: #0f1a14; }
+    body.dark .stat, body.dark .newcard { background: #1f242d; border-color: #2a2f3b; }
+    body.dark .newsitem, body.dark .newsmore { background: #1f242d; border-color: #2a2f3b; }
+    body.dark .newsitem { border-left-color: #4a6d96; }
+    body.dark .newsitem time { color: #7d8799; }
+    body.dark .newsitem p { color: #aab1c0; }
+    body.dark .newsmore { color: #c3c9d6; }
+    body.dark .stat { border-top-color: var(--c); }
+    body.dark .newcard { border-left-color: var(--c); }
+    body.dark .stat span, body.dark .newcard small { color: #7d8799; }
+    body.dark .newcard p, body.dark .howto { color: #aab1c0; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div id="logo-area" class="logo-area"><div class="sitetitle"><b>TownOfHost-Zero</b><span>役職Wiki</span></div></div>
+    <div class="theme">
+      <button type="button" id="light" class="themebtn on">Light</button>
+      <button type="button" id="dark" class="themebtn">Dark</button>
+    </div>
+  </header>
+  <nav class="tabbar" id="tabbar">
+    <button type="button" class="tabbtn on" data-tab="home">ホーム</button>
+    <button type="button" class="tabbtn" data-tab="list">役職一覧</button>
+    <button type="button" class="tabbtn" data-tab="news">ニュース</button>
+  </nav>
+  <div class="wrap">
+    <aside>
+      <p class="listtitle">役職一覧</p>
+    <div class="search"><input id="search" type="search" placeholder="役職名・英語名で検索"></div>
+      <div id="tagfilter"></div>
+      <p id="count" class="count"></p>
+      <div id="list"></div>
+    </aside>
+    <section class="panel">
+      <button id="close" class="close" type="button">← 戻る</button>
+      <main id="content"><p class="newsempty">読み込み中…</p></main>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hjson@3.2.2/bundle/hjson.min.js"></script>
+
+  <script>
+    const FILES_DIR = "Files/";
+    function fileUrl(p) {
+      return /^(https?:)?\/\/|^\/|^data:/.test(p) || p.startsWith(FILES_DIR) ? p : FILES_DIR + p;
+    }
+    const LOGO_PATH = fileUrl("logo.png")
+    const GITHUB_URL = "https://github.com/botsu221211/TownOfHost_Zero";
+    const LINKS = [
+      { label: "役職Wiki", url: "https://Cafuelatte.github.io/TownOfHost_Zero-Wiki/" },
+      { label: "GitHub", url: GITHUB_URL },
+      { label: "Discord", url: "https://discord.gg/qGbPVE2XCa" },
+    ];
+    if (LOGO_PATH) {
+      const img = document.createElement('img');
+      img.src = LOGO_PATH;
+      img.alt = 'ロゴ';
+      img.className = 'logo';
+      img.onerror = () => { img.remove(); document.body.classList.remove('has-logo'); };
+      document.getElementById('logo-area').prepend(img);
+      document.body.classList.add('has-logo');
+    }
+
+    async function loadHjson(name) {
+      const res = await fetch(fileUrl(name), { cache: 'no-cache' });
+      if (!res.ok) throw new Error(fileUrl(name) + ' が見つかりません (' + res.status + ')');
+      return Hjson.parse(await res.text());
+    }
+    function showLoadError(msg) {
+      const box = document.getElementById('content');
+      box.innerHTML = '<div class="mediaerr"></div>';
+      box.firstChild.innerHTML = msg;
+      document.body.classList.add('home-open');
+    }
+    (async () => {
+      let rolesData;
+      try {
+        rolesData = await loadHjson('RoleData.hjson');
+        if (!Array.isArray(rolesData)) throw new Error('RoleData.hjson の中身が [ ] の配列になっていません');
+      } catch (e) {
+        console.error('役職データを読み込めませんでした', e);
+        const m = String(e.message || e).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        showLoadError('役職データを読み込めませんでした。<br>' + m + '<br>index.html を直接開いている場合は、公開したページ(GitHub Pages)か簡易サーバー経由で開いてください。');
+        return;
+      }
+      let newsData = [];
+      try {
+        const n = await loadHjson('News.hjson');
+        if (Array.isArray(n)) newsData = n;
+      } catch (e) {
+        console.error('ニュースを読み込めませんでした(ニュース欄だけ非表示にします)', e);
+      }
+      startApp(rolesData, newsData);
+    })();
+
+    function startApp(rolesData, newsData) {
+    const roles = rolesData;
+    roles.forEach(r => { if (r.new) r.tags = [...(r.tags || []), '新規']; });
+
+    const NEWS_SHOW = 2;
+    const news = newsData.map((n, i) => ({ n, i }))
+      .sort((a, b) => String(b.n.date || '').localeCompare(String(a.n.date || '')) || b.i - a.i)
+      .map(x => x.n);
+    function escHtml(t) {
+      return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    const TAG_COLORS = {
+      "クルーメイト": "#8cffff",
+      "インポスター": "#ff1919",
+      "マッドメイト": "#ff1919",
+      "ニュートラル": "#969696",
+      "通常役職": "#bbbbbb",
+      "ネタ役職": "#ff5cf7",
+      "移植": "#dc82ff",
+      "コンビネーション": "#a3e635",
+      "新規": "#4a90d9"
+    };
+    const TAG_PALETTE = ["#4a90d9", "#2e9e6a", "#e08a2e", "#2aa3b8", "#c28a1f", "#d05f9c", "#6f7fd0", "#4f9d4f"];
+    function tagColor(t) {
+      if (TAG_COLORS[t]) return TAG_COLORS[t];
+      let h = 0;
+      for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return TAG_PALETTE[h % TAG_PALETTE.length];
+    }
+
+    const TEAMS = ["クルーメイト", "インポスター", "マッドメイト", "ニュートラル", "属性"];
+    const list = document.getElementById('list');
+    const content = document.getElementById('content');
+    const search = document.getElementById('search');
+    const closeBtn = document.getElementById('close');
+    const closeHome = closeBtn.parentNode;
+    function setCloseBtn(show) {
+      if (show && !closeBtn.isConnected) closeHome.insertBefore(closeBtn, closeHome.firstChild);
+      if (!show && closeBtn.isConnected) closeBtn.remove();
+    }
+
+    if (new URLSearchParams(location.search).has('pc')) document.documentElement.classList.add('pc-mode');
+    const BASE_TITLE = document.title;
+    let activeTag = null;
+    let tab = 'home';
+    let currentId = -1;
+    let pressedLink = null;
+    document.addEventListener('pointerdown', e => {
+      pressedLink = e.target.closest ? e.target.closest('aside a') : null;
+    }, true);
+    const tagBox = document.createElement('div');
+    tagBox.className = 'tagfilter';
+    document.getElementById('tagfilter').replaceWith(tagBox);
+
+    function slug(i) { return 'r' + i; }
+
+    function renderTagFilter() {
+      const all = [...new Set(roles.flatMap(r => r.tags || []))];
+      tagBox.innerHTML = '';
+      for (const t of all) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tagbtn' + (activeTag === t ? ' on' : '');
+        b.textContent = t;
+        const c = tagColor(t);
+        b.style.borderColor = c;
+        b.style.color = activeTag === t ? '#fff' : c;
+        if (activeTag === t) b.style.background = c;
+        b.addEventListener('click', () => {
+          activeTag = activeTag === t ? null : t;
+          tab = 'list';
+          updateTabs();
+          renderTagFilter();
+          renderList(search.value);
+        });
+        tagBox.appendChild(b);
+      }
+    }
+
+    const jaCollator = new Intl.Collator('ja');
+    function sortCompare(a, b) {
+      return jaCollator.compare(a.r.name, b.r.name);
+    }
+
+    const countEl = document.getElementById('count');
+    function renderList(filter = '') {
+      list.innerHTML = '';
+      let shown = 0;
+      for (const team of TEAMS) {
+        const items = roles
+          .map((r, i) => ({ r, i }))
+          .filter(({ r }) => r.team === team
+            && (r.name.includes(filter) || (r.en || '').toLowerCase().includes(filter.trim().toLowerCase()))
+            && (!activeTag || (r.tags || []).includes(activeTag)))
+          .sort(sortCompare);
+        if (items.length === 0) continue;
+        shown += items.length;
+        const h = document.createElement('h3');
+        h.textContent = `${team}${team === "属性" ? "" : "陣営"} (${items.length})`;
+        list.appendChild(h);
+        for (const { r, i } of items) {
+          const a = document.createElement('a');
+          a.href = '#';
+          a.dataset.i = i;
+          const nameEl = document.createElement('span');
+          nameEl.className = 'rname';
+          nameEl.textContent = r.name;
+          a.appendChild(nameEl);
+          if (r.new) {
+            a.classList.add('isnew');
+            const badge = document.createElement('span');
+            badge.className = 'newtag';
+            badge.textContent = 'new';
+            a.appendChild(badge);
+          }
+          a.addEventListener('click', e => {
+            e.preventDefault();
+            if (pressedLink !== a) return;
+            pressedLink = null;
+            if (Date.now() < guardUntil) return;
+            openRole(i);
+          });
+          a.style.color = r.color || '#222';
+          list.appendChild(a);
+        }
+      }
+      countEl.textContent = `${shown} / ${roles.length} 件`;
+      if (shown === 0) {
+        const p = document.createElement('p');
+        p.className = 'empty';
+        p.textContent = '該当する役職が見つかりませんでした。';
+        list.appendChild(p);
+      }
+    }
+
+    function orderedIds() {
+      const ids = [];
+      for (const team of TEAMS) {
+        roles
+          .map((r, i) => ({ r, i }))
+          .filter(({ r }) => r.team === team)
+          .sort(sortCompare)
+          .forEach(({ i }) => ids.push(i));
+      }
+      return ids;
+    }
+
+    function renderDetail() {
+      const i = currentId;
+      content.classList.toggle('is-home', i < 0);
+      document.querySelectorAll('aside a').forEach(a =>
+        a.classList.toggle('active', Number(a.dataset.i) === i));
+      if (i < 0) {
+        document.body.classList.remove('detail-open');
+        document.body.classList.toggle('home-open', tab === 'home' || tab === 'news');
+        document.body.classList.toggle('no-back', tab === 'home' || tab === 'news');
+        setCloseBtn(!(tab === 'home' || tab === 'news'));
+        if (tab === 'news') renderNewsPage(); else renderHome();
+        document.title = BASE_TITLE;
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        return;
+      }
+      const r = roles[i];
+      document.title = `${r.name} | ${BASE_TITLE}`;
+      try { history.replaceState(null, '', '#' + encodeURIComponent(r.en || r.name)); } catch (e) {}
+      const order = orderedIds();
+      const pos = order.indexOf(i);
+      const prevId = pos > 0 ? order[pos - 1] : null;
+      const nextId = pos >= 0 && pos < order.length - 1 ? order[pos + 1] : null;
+      const tags = (r.tags || []).map(t => `<span class="tagpill" style="border-color:${tagColor(t)};color:${tagColor(t)}">${t}</span>`).join('');
+      const asList = v => (v ? (Array.isArray(v) ? v : [v]) : []);
+      const videoItems = [
+        ...[...asList(r.video), ...asList(r.image)].map(v => /\.(gif|apng|png|jpe?g|webp|avif|svg)(\?.*)?$/i.test(v)
+          ? `<img src="${fileUrl(v)}" alt="${r.name}" loading="lazy">`
+          : `<video src="${fileUrl(v)}" controls muted loop playsinline preload="metadata"></video>`),
+        ...asList(r.youtube).map(v => `<iframe src="https://www.youtube.com/embed/${v}" title="${r.name}" loading="lazy" allowfullscreen></iframe>`)
+      ];
+      const videoHtml = videoItems.length ? `<h2>動画</h2><div class="rolevideo">${videoItems.join('')}</div>` : '';
+      const win = r.win ? `<h2>勝利条件</h2><p class="description">${r.win}</p>` : '';
+      const optList = r.options || [];
+      const opts = optList.map(o => `<li>${o}</li>`).join('');
+      const optsSection = optList.length ? `<h2>設定項目</h2><ul>${opts}</ul>` : '';
+      content.innerHTML = `
+        <div class="hero" style="--c:${r.color || '#c5ccdb'}">
+          <h1 style="color:${r.color || '#1f2430'}">${r.name}</h1>
+          ${r.en ? `<p class="en">${r.en}</p>` : ''}
+          ${r.intro ? `<p class="catch">${r.intro}</p>` : ''}
+          <div class="tags" style="margin-top:12px">${tags}</div>
+        </div>
+        <h2>役職説明</h2><p class="description">${r.desc}</p>
+        ${win}
+        ${optsSection}
+        ${videoHtml}
+        <div class="nav">
+          <button class="navbtn" type="button" data-go="${prevId ?? ''}" ${prevId === null ? 'disabled' : ''}>← ${prevId === null ? '前の役職' : roles[prevId].name}</button>
+          <button class="navbtn" type="button" data-go="${nextId ?? ''}" ${nextId === null ? 'disabled' : ''}>${nextId === null ? '次の役職' : roles[nextId].name} →</button>
+        </div>
+      `;
+      content.querySelector('.hero').after(makeShareBar(baseUrl() + '#' + encodeURIComponent(r.en || r.name), `${r.name} | ${BASE_TITLE}`, false));
+      content.querySelectorAll('.rolevideo video, .rolevideo img').forEach(el => el.addEventListener('error', async () => {
+        const url = el.getAttribute('src');
+        const box = document.createElement('div');
+        box.className = 'mediaerr';
+        box.textContent = `「${url}」を読み込めませんでした。`;
+        el.replaceWith(box);
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          box.textContent = res.ok
+            ? `「${url}」は見つかりましたが、再生できませんでした。mp4はH.264(AVC)形式にしてください。`
+            : `「${url}」が見つかりません(${res.status})。Filesフォルダの中にあるか、ファイル名の大文字・小文字が合っているか確認してください。`;
+        } catch (e) {  }
+      }));
+      content.querySelectorAll('.rolevideo').forEach(box => { if (!box.children.length) box.remove(); });
+      content.querySelectorAll('.navbtn').forEach(b => b.addEventListener('click', () => {
+        currentId = Number(b.dataset.go);
+        renderDetail();
+      }));
+      document.body.classList.add('detail-open');
+      document.body.classList.remove('home-open', 'no-back');
+      setCloseBtn(true);
+      document.querySelector('.panel').scrollTop = 0;
+    }
+
+    const toastEl = document.createElement('div');
+    toastEl.className = 'toast';
+    document.body.appendChild(toastEl);
+    let toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+    function baseUrl() {
+      return location.origin && location.origin !== 'null'
+        ? location.origin + location.pathname
+        : location.href.split('#')[0].split('?')[0];
+    }
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch (e) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (e2) { return false; }
+      }
+    }
+    const SVG_OPEN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const ICON_LINK = SVG_OPEN + '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    const ICON_SHARE = SVG_OPEN + '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+    function makeShareBar(url, title, center) {
+      const bar = document.createElement('div');
+      bar.className = 'sharebar' + (center ? ' center' : '');
+      const copy = document.createElement('button');
+      copy.type = 'button'; copy.className = 'sharebtn'; copy.innerHTML = ICON_LINK + '<span>リンクをコピー</span>';
+      copy.addEventListener('click', async () => {
+        toast(await copyText(url) ? 'リンクをコピーしました' : 'コピーできませんでした');
+      });
+      const share = document.createElement('button');
+      share.type = 'button'; share.className = 'sharebtn'; share.innerHTML = ICON_SHARE + '<span>共有</span>';
+      share.addEventListener('click', async () => {
+        if (navigator.share) {
+          try { await navigator.share({ title, text: title, url }); } catch (e) {  }
+        } else {
+          toast(await copyText(url) ? 'このブラウザは共有に未対応なので、リンクをコピーしました' : 'コピーできませんでした');
+        }
+      });
+      bar.append(copy, share);
+      return bar;
+    }
+    function updateTabs() {
+      document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    }
+    function openRole(i) {
+      if (tab === 'home' || tab === 'news') { tab = 'list'; updateTabs(); }
+      currentId = i;
+      renderDetail();
+    }
+    function setTab(t) {
+      tab = t;
+      if (activeTag === '新規') activeTag = null;
+      currentId = -1;
+      updateTabs();
+      renderTagFilter();
+      renderList(search.value);
+      renderDetail();
+    }
+    function goTeam(team) {
+      tab = 'list';
+      activeTag = team;
+      currentId = -1;
+      updateTabs();
+      renderTagFilter();
+      renderList(search.value);
+      renderDetail();
+    }
+    function newsItemHtml(n) {
+      const tag = n.tag ? `<span class="newstag" style="background:${tagColor(String(n.tag))}">${escHtml(n.tag)}</span>` : '';
+      const date = n.date ? `<time>${escHtml(n.date)}</time>` : '';
+      return `<div class="newsitem"><div class="newshead">${date}${tag}</div><b>${escHtml(n.title)}</b>${n.body ? `<p>${escHtml(n.body)}</p>` : ''}</div>`;
+    }
+    function renderNewsPage() {
+      content.innerHTML = news.length
+        ? `<h2>ニュース (${news.length})</h2><div class="newslist">${news.map(newsItemHtml).join('')}</div>`
+        : '<h2>ニュース</h2><p class="newsempty">まだニュースはありません。</p>';
+      document.querySelector('.panel').scrollTop = 0;
+    }
+    function renderHome() {
+      const linksHtml = LINKS.length
+        ? `<h2>リンク</h2><div class="linkcards">${LINKS.map((l, n) =>
+            `<div class="linkcard"><a class="linkmain" href="${l.url}" target="_blank" rel="noopener"><b>${l.label}</b><small>${l.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</small></a><div class="linkshare" data-n="${n}"></div></div>`).join('')}</div>`
+        : '';
+      const newRoles = roles.map((r, i) => ({ r, i })).filter(({ r }) => r.new).sort(sortCompare);
+      const newHtml = newRoles.length
+        ? `<h2>新規の役職 (${newRoles.length})</h2><div class="newcards">${newRoles.map(({ r, i }) =>
+            `<button type="button" class="newcard" style="--c:${r.color || '#4a90d9'}" data-go="${i}"><b>${r.name}</b><small>${r.en || ''} ・ ${r.team}</small>${r.intro ? `<p>${r.intro}</p>` : ''}</button>`).join('')}</div>`
+        : '';
+      const newsHtml = news.length
+        ? `<h2>ニュース</h2><div class="newslist">${news.slice(0, NEWS_SHOW).map(newsItemHtml).join('')}</div>${news.length > NEWS_SHOW ? `<button type="button" class="newsmore">ニュースをすべて見る (全${news.length}件)</button>` : ''}`
+        : '';
+      content.innerHTML = `
+        <div class="homelogo"><img src="${fileUrl('logo.png')}" alt="TownOfHost-Zero 役職Wiki"></div>
+        ${newsHtml}
+        ${newHtml}
+        <h2>使い方</h2>
+        <ul class="howto">
+          <li>検索欄で役職名・英語名から探せます。</li>
+          <li>タグを押すと、その種類だけに絞り込めます。</li>
+          <li>PCでは ← → キーで前後の役職に移動できます。</li>
+        </ul>
+        ${linksHtml}`;
+      content.querySelectorAll('.linkshare').forEach(el => {
+        const l = LINKS[Number(el.dataset.n)];
+        el.replaceWith(makeShareBar(l.url, `${l.label} | ${BASE_TITLE}`, false));
+      });
+      const homeImg = content.querySelector('.homelogo img');
+      if (homeImg) homeImg.addEventListener('error', () => {
+        homeImg.parentNode.innerHTML = '<h1>TownOfHost-Zero 役職Wiki</h1>';
+      });
+      const moreBtn = content.querySelector('.newsmore');
+      if (moreBtn) moreBtn.addEventListener('click', () => setTab('news'));
+      content.querySelectorAll('.newcard').forEach(b => b.addEventListener('click', () => openRole(Number(b.dataset.go))));
+      document.querySelector('.panel').scrollTop = 0;
+    }
+    document.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    closeBtn.addEventListener('click', () => {
+      currentId = -1;
+      renderDetail();
+    });
+    const lightBtn = document.getElementById('light');
+    const darkBtn = document.getElementById('dark');
+    function setTheme(mode) {
+      document.body.classList.toggle('dark', mode === 'dark');
+      lightBtn.classList.toggle('on', mode !== 'dark');
+      darkBtn.classList.toggle('on', mode === 'dark');
+    }
+    lightBtn.addEventListener('click', () => setTheme('light'));
+    darkBtn.addEventListener('click', () => setTheme('dark'));
+    let guardUntil = 0;
+    function guardLinks() { guardUntil = Date.now() + 700; }
+    search.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); guardLinks(); search.blur(); }
+    });
+    search.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { search.value = ''; renderList(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (currentId < 0 || document.activeElement === search) return;
+      if (e.key === 'Escape') {
+        currentId = -1;
+        renderDetail();
+        return;
+      }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const order = orderedIds();
+      const pos = order.indexOf(currentId);
+      const target = e.key === 'ArrowLeft' ? order[pos - 1] : order[pos + 1];
+      if (target === undefined) return;
+      currentId = target;
+      renderDetail();
+    });
+    search.addEventListener('blur', guardLinks);
+    search.addEventListener('focus', () => {
+      document.body.classList.add('typing');
+
+      currentId = -1;
+      renderDetail();
+    });
+    search.addEventListener('blur', () => setTimeout(() => document.body.classList.remove('typing'), 600));
+    search.addEventListener('input', () => renderList(search.value));
+    let hashName = '';
+    try { hashName = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (hashName) {
+      const found = roles.findIndex(r => r.en === hashName || r.name === hashName);
+      if (found >= 0) { currentId = found; tab = 'list'; }
+    }
+    updateTabs();
+    renderTagFilter();
+    renderList();
+    renderDetail();
+    }
+</script>
+</body>
+</html>
