@@ -195,6 +195,25 @@
     body.dark .newcard { border-left-color: var(--c); }
     body.dark .stat span, body.dark .newcard small { color: #7d8799; }
     body.dark .newcard p, body.dark .howto { color: #aab1c0; }
+    .search input { padding-right: 34px; }
+    #search { color: #1f2430; caret-color: #1f2430; }
+    body.dark #search { color: #e4e7ee; caret-color: #e4e7ee; }
+    .searchclear { display: none; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; font-size: 18px; line-height: 1; color: #8a92a6; cursor: pointer; padding: 4px 6px; }
+    .search.has-value .searchclear { display: block; }
+    body.dark .searchclear { color: #7d8799; }
+    .hero { position: relative; }
+    .sharebar.icons { position: absolute; top: 12px; right: 12px; margin: 0; gap: 4px; }
+    .sharebar.icons .sharebtn { width: 30px; height: 30px; padding: 0; justify-content: center; opacity: .5; }
+    .sharebar.icons .sharebtn span { display: none; }
+    .sharebar.icons .sharebtn:hover { opacity: 1; }
+    .nav { position: sticky; bottom: 0; z-index: 5; background: #fff; padding: 12px 0 14px; margin-top: 24px; border-top: 1px solid #eef0f5; }
+    body.dark .nav { background: #1a1e26; border-top-color: #2a2f3b; }
+    .totop { display: none; position: fixed; right: 18px; bottom: 84px; width: 42px; height: 42px; border-radius: 999px; border: 1px solid #d7dce6; background: #fff; color: #3a4256; font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(20,30,60,.12); z-index: 20; }
+    .totop.show { display: block; }
+    body.dark .totop { background: #1f242d; border-color: #2f3543; color: #c3c9d6; }
+    .rolevideo img, .rolevideo video { cursor: zoom-in; }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; cursor: zoom-out; }
+    .lightbox img, .lightbox video { max-width: 100%; max-height: 100%; border-radius: 12px; }
 </style>
 </head>
 <body>
@@ -213,7 +232,7 @@
   <div class="wrap">
     <aside>
       <p class="listtitle">役職一覧</p>
-    <div class="search"><input id="search" type="search" placeholder="役職名・英語名で検索"></div>
+    <div class="search"><input id="search" type="search" placeholder="役職名・英語名で検索"><button id="searchclear" class="searchclear" type="button" aria-label="検索をクリア">×</button></div>
       <div id="tagfilter"></div>
       <p id="count" class="count"></p>
       <div id="list"></div>
@@ -223,6 +242,8 @@
       <main id="content"><p class="newsempty">読み込み中…</p></main>
     </section>
   </div>
+
+  <button id="totop" class="totop" type="button" aria-label="ページのトップへ戻る">↑</button>
 
   <script src="https://cdn.jsdelivr.net/npm/hjson@3.2.2/bundle/hjson.min.js"></script>
 
@@ -327,6 +348,7 @@
     let activeTag = null;
     let tab = 'home';
     let currentId = -1;
+    let booted = false;
     let pressedLink = null;
     document.addEventListener('pointerdown', e => {
       pressedLink = e.target.closest ? e.target.closest('aside a') : null;
@@ -445,7 +467,12 @@
       }
       const r = roles[i];
       document.title = `${r.name} | ${BASE_TITLE}`;
-      try { history.replaceState(null, '', '#' + encodeURIComponent(r.en || r.name)); } catch (e) {}
+      const newHash = '#' + encodeURIComponent(r.en || r.name);
+      try {
+        if (booted && location.hash !== newHash) history.pushState(null, '', location.pathname + location.search + newHash);
+        else history.replaceState(null, '', location.pathname + location.search + newHash);
+      } catch (e) {}
+      try { localStorage.setItem('lastRole', r.en || r.name); } catch (e) {}
       const order = orderedIds();
       const pos = order.indexOf(i);
       const prevId = pos > 0 ? order[pos - 1] : null;
@@ -455,7 +482,7 @@
       const videoItems = [
         ...[...asList(r.video), ...asList(r.image)].map(v => /\.(gif|apng|png|jpe?g|webp|avif|svg)(\?.*)?$/i.test(v)
           ? `<img src="${fileUrl(v)}" alt="${r.name}" loading="lazy">`
-          : `<video src="${fileUrl(v)}" controls muted loop playsinline preload="metadata"></video>`),
+          : `<video src="${fileUrl(v)}" autoplay muted loop playsinline preload="auto"></video>`),
         ...asList(r.youtube).map(v => `<iframe src="https://www.youtube.com/embed/${v}" title="${r.name}" loading="lazy" allowfullscreen></iframe>`)
       ];
       const videoHtml = videoItems.length ? `<h2>動画</h2><div class="rolevideo">${videoItems.join('')}</div>` : '';
@@ -479,7 +506,11 @@
           <button class="navbtn" type="button" data-go="${nextId ?? ''}" ${nextId === null ? 'disabled' : ''}>${nextId === null ? '次の役職' : roles[nextId].name} →</button>
         </div>
       `;
-      content.querySelector('.hero').after(makeShareBar(baseUrl() + '#' + encodeURIComponent(r.en || r.name), `${r.name} | ${BASE_TITLE}`, false));
+      const iconBar = makeShareBar(baseUrl() + '#' + encodeURIComponent(r.en || r.name), `${r.name} | ${BASE_TITLE}`, false);
+      iconBar.classList.add('icons');
+      iconBar.children[0].title = 'リンクをコピー';
+      iconBar.children[1].title = '共有';
+      content.querySelector('.hero').appendChild(iconBar);
       content.querySelectorAll('.rolevideo video, .rolevideo img').forEach(el => el.addEventListener('error', async () => {
         const url = el.getAttribute('src');
         const box = document.createElement('div');
@@ -494,6 +525,16 @@
         } catch (e) {  }
       }));
       content.querySelectorAll('.rolevideo').forEach(box => { if (!box.children.length) box.remove(); });
+      content.querySelectorAll('.rolevideo img, .rolevideo video').forEach(el => el.addEventListener('click', () => {
+        const box = document.createElement('div');
+        box.className = 'lightbox';
+        const big = el.tagName === 'IMG' ? document.createElement('img') : document.createElement('video');
+        big.src = el.getAttribute('src');
+        if (big.tagName === 'VIDEO') { big.autoplay = true; big.muted = true; big.loop = true; big.playsInline = true; }
+        box.appendChild(big);
+        box.addEventListener('click', () => box.remove());
+        document.body.appendChild(box);
+      }));
       content.querySelectorAll('.navbtn').forEach(b => b.addEventListener('click', () => {
         currentId = Number(b.dataset.go);
         renderDetail();
@@ -649,7 +690,7 @@
       if (e.key === 'Enter') { e.preventDefault(); guardLinks(); search.blur(); }
     });
     search.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { search.value = ''; renderList(); }
+      if (e.key === 'Escape') { search.value = ''; syncSearchClear(); renderList(); }
     });
     document.addEventListener('keydown', e => {
       if (currentId < 0 || document.activeElement === search) return;
@@ -674,17 +715,40 @@
       renderDetail();
     });
     search.addEventListener('blur', () => setTimeout(() => document.body.classList.remove('typing'), 600));
-    search.addEventListener('input', () => renderList(search.value));
+    const searchClear = document.getElementById('searchclear');
+    function syncSearchClear() { searchClear.parentNode.classList.toggle('has-value', search.value !== ''); }
+    search.addEventListener('input', () => { renderList(search.value); syncSearchClear(); });
+    searchClear.addEventListener('click', () => { search.value = ''; syncSearchClear(); renderList(); });
     let hashName = '';
     try { hashName = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
     if (hashName) {
       const found = roles.findIndex(r => r.en === hashName || r.name === hashName);
       if (found >= 0) { currentId = found; tab = 'list'; }
+    } else {
+      let last = '';
+      try { last = localStorage.getItem('lastRole') || ''; } catch (e) {}
+      const lastIdx = last ? roles.findIndex(r => (r.en || r.name) === last) : -1;
+      if (lastIdx >= 0) { currentId = lastIdx; tab = 'list'; }
     }
     updateTabs();
     renderTagFilter();
     renderList();
     renderDetail();
+    booted = true;
+
+    window.addEventListener('popstate', () => {
+      let h = '';
+      try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      const idx = h ? roles.findIndex(r => r.en === h || r.name === h) : -1;
+      if (idx >= 0) { if (tab === 'home' || tab === 'news') tab = 'list'; currentId = idx; } else { currentId = -1; }
+      updateTabs();
+      renderDetail();
+    });
+
+    const totop = document.getElementById('totop');
+    const panelEl = document.querySelector('.panel');
+    panelEl.addEventListener('scroll', () => totop.classList.toggle('show', panelEl.scrollTop > 300));
+    totop.addEventListener('click', () => panelEl.scrollTo({ top: 0, behavior: 'smooth' }));
     }
 </script>
 </body>
